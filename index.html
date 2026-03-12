@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>정보행정사사무소(대표 행정사 강기영)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .navy-gradient {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        .gold-accent {
+            color: #d4af37;
+        }
+
+        .bg-gold {
+            background-color: #d4af37;
+        }
+
+        /* 반응형 카드 애니메이션 */
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        /* 모바일 메뉴 애니메이션 */
+        #mobile-menu {
+            transition: max-height 0.3s ease-in-out;
+            max-height: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 300px;
+        }
+
+        /* 가로 모드 및 태블릿 최적화 맵 높이 */
+        @media (max-height: 600px) {
+            .hero-content { padding-top: 5rem; padding-bottom: 2rem; }
+            .map-box { height: 300px; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 leading-relaxed overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-[100] bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 md:h-20 items-center">
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <img src="대한행정사회 로고.png" alt="대한행정사회 로고" class="h-10 md:h-14 w-auto" onerror="this.src='https://via.placeholder.com/60?text=Logo'">
+                    <span class="text-lg md:text-2xl font-bold tracking-tight text-[#0f172a] whitespace-nowrap">정보행정사사무소</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 font-medium text-slate-600">
+                    <a href="#home" class="hover:text-blue-700 transition-colors">홈</a>
+                    <a href="#services" class="hover:text-blue-700 transition-colors">주요업무</a>
+                    <a href="#location" class="hover:text-blue-700 transition-colors">찾아오시는 길</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center md:hidden">
+                    <button id="menu-toggle" class="p-2 text-slate-600 hover:bg-slate-100 rounded-lg transition-colors">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="md:hidden bg-white border-b border-slate-100 px-4">
+            <div class="flex flex-col py-4 space-y-4 text-center font-medium">
+                <a href="#home" class="mobile-link py-2 text-slate-600 border-b border-slate-50">홈</a>
+                <a href="#services" class="mobile-link py-2 text-slate-600 border-b border-slate-50">주요업무</a>
+                <a href="#location" class="mobile-link py-2 text-slate-600">찾아오시는 길</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-content pt-24 md:pt-40 pb-16 md:pb-24 navy-gradient text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center gap-10 md:gap-16">
+            <div class="w-full md:w-1/2 text-center md:text-left space-y-4 md:space-y-6">
+                <h2 class="text-sm md:text-lg font-medium gold-accent tracking-[0.2em] uppercase">Professional Administrative Scrivener</h2>
+                <h1 class="text-3xl sm:text-4xl md:text-6xl font-bold leading-[1.2] md:leading-tight">
+                    고객의 권익을 지키는<br class="hidden sm:block">든든한 행정 파트너
+                </h1>
+                <p class="text-slate-300 text-base md:text-lg leading-relaxed max-w-lg mx-auto md:mx-0">
+                    토지보상, 인허가, 행정심판 등 복잡한 행정 절차를<br class="hidden md:block">
+                    풍부한 경험과 전문성으로 명쾌하게 해결해 드립니다.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center md:justify-start gap-4 pt-4">
+                    <a href="tel:010-5502-7776" class="w-full sm:w-auto px-8 py-4 bg-gold text-white font-bold rounded-xl shadow-lg hover:bg-yellow-600 transition-all flex items-center justify-center gap-2">
+                        <i class="fas fa-phone-alt"></i> 상담 예약하기
+                    </a>
+                    <a href="#location" class="w-full sm:w-auto px-8 py-4 border border-white/30 rounded-xl font-bold hover:bg-white/10 transition-all text-center">
+                        오시는 길 안내
+                    </a>
+                </div>
+            </div>
+            
+            <div class="w-full md:w-1/2 flex justify-center">
+                <!-- 신분증 이미지 영역 크기 상향 조정 (max-w 및 md:w 확대) -->
+                <div class="w-full max-w-[310px] md:w-80 bg-white rounded-2xl shadow-2xl border-4 border-slate-700/20 overflow-hidden flex flex-col">
+                    <div class="p-6 md:p-8 bg-white flex justify-center items-center">
+                        <img src="행정사회 신분증.jpg" alt="대표 행정사 강기영 신분증" class="w-full h-auto object-contain rounded-lg shadow-sm" onerror="this.src='https://via.placeholder.com/400x533?text=ID+Card+Image'">
+                    </div>
+                    <div class="bg-slate-900 p-5 text-center">
+                        <p class="font-bold text-lg md:text-xl text-white leading-tight">대표 행정사 강기영</p>
+                        <p class="text-xs md:text-sm text-slate-400 font-medium mt-1">대한행정사회 정회원</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 md:mb-20">
+                <h2 class="text-2xl md:text-4xl font-bold text-slate-900 mb-4">주요 업무 영역</h2>
+                <div class="w-12 md:w-16 h-1 bg-gold mx-auto"></div>
+                <p class="mt-4 text-slate-600 font-medium text-base md:text-lg px-4">피수용자의 권익 보호와 정당한 행정 구제를 위해 최선을 다합니다.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                <div class="p-6 md:p-8 bg-slate-50 rounded-2xl border-2 border-blue-50 card-hover">
+                    <div class="w-12 h-12 md:w-14 md:h-14 bg-blue-600 text-white rounded-xl flex items-center justify-center mb-6 text-xl md:text-2xl shadow-lg">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold mb-3 text-blue-900 leading-tight">토지보상 피수용자 지원</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        공익사업 피수용자의 이의신청, 수용재결 및 이의재결 의견서 작성 및 제출 대행 전문입니다. 피수용자의 입장에서 최선의 결과를 도출합니다.
+                    </p>
+                </div>
+
+                <div class="p-6 md:p-8 bg-slate-50 rounded-2xl border border-slate-100 card-hover">
+                    <div class="w-12 h-12 md:w-14 md:h-14 bg-red-100 text-red-900 rounded-xl flex items-center justify-center mb-6 text-xl md:text-2xl">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold mb-3">행정심판 및 권리구제</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        부당한 행정처분(음주운전, 영업정지 등)에 대한 이의신청 및 행정심판 절차를 신속하게 대행하여 침해된 소중한 권리를 회복시켜 드립니다.
+                    </p>
+                </div>
+
+                <div class="p-6 md:p-8 bg-slate-50 rounded-2xl border border-slate-100 card-hover">
+                    <div class="w-12 h-12 md:w-14 md:h-14 bg-green-100 text-green-900 rounded-xl flex items-center justify-center mb-6 text-xl md:text-2xl">
+                        <i class="fas fa-file-signature"></i>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold mb-3">인허가 및 면허 대리</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        복잡한 부동산 개발, 영업 등의 인가·허가, 면허 및 승인 신청 업무를 대리하여 행정기관과의 원활한 소통과 정확한 처리를 지원합니다.
+                    </p>
+                </div>
+
+                <div class="p-6 md:p-8 bg-slate-50 rounded-2xl border border-slate-100 card-hover">
+                    <div class="w-12 h-12 md:w-14 md:h-14 bg-orange-100 text-orange-900 rounded-xl flex items-center justify-center mb-6 text-xl md:text-2xl">
+                        <i class="fas fa-pen-fancy"></i>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold mb-3">행정민원 서류 대행</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        진정, 건의, 질의, 청원 등 논리적이고 설득력 있는 서면 작성으로 필요한 모든 행정민원을 전문적으로 해결합니다.
+                    </p>
+                </div>
+
+                <div class="p-6 md:p-8 bg-slate-50 rounded-2xl border border-slate-100 card-hover">
+                    <div class="w-12 h-12 md:w-14 md:h-14 bg-purple-100 text-purple-900 rounded-xl flex items-center justify-center mb-6 text-xl md:text-2xl">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold mb-3">사실조사 및 증명 발행</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        내용증명 및 특정 사실에 대한 철저한 조사와 사실확인증명서 발행을 통해 입증이 필요한 상황에서 법적 신뢰성을 확보해 드립니다.
+                    </p>
+                </div>
+
+                <div class="p-6 md:p-8 bg-navy-gradient rounded-2xl text-white flex flex-col justify-center items-center text-center shadow-xl">
+                    <p class="mb-4 text-slate-300 font-medium text-sm">"정확한 정보가 권익을 지킵니다"</p>
+                    <p class="text-xl md:text-2xl font-bold mb-6">010-5502-7776</p>
+                    <a href="tel:010-5502-7776" class="w-full px-6 py-3 bg-white text-slate-900 rounded-full font-bold hover:bg-slate-100 transition shadow-lg text-sm md:text-base">상담 바로연결</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location" class="py-16 md:py-24 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-8 md:gap-16 items-center">
+                <div class="w-full lg:w-1/2 space-y-6 md:space-y-8">
+                    <div class="space-y-3">
+                        <h2 class="text-2xl md:text-4xl font-bold text-slate-900">찾아오시는 길</h2>
+                        <div class="w-12 md:w-16 h-1 bg-gold"></div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6">
+                        <div class="flex items-start gap-4">
+                            <div class="mt-1 text-gold"><i class="fas fa-map-marker-alt text-xl"></i></div>
+                            <div>
+                                <p class="font-bold text-lg text-slate-800">정보행정사사무소</p>
+                                <p class="text-slate-600 text-sm md:text-base leading-relaxed text-slate-600">경기도 광명시 오리로651번길 8, 1621호<br>(하안동, 현대테라타워광명)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="mt-1 text-gold"><i class="fas fa-phone-alt text-xl"></i></div>
+                            <div>
+                                <p class="font-bold">대표 연락처</p>
+                                <p class="text-slate-600 text-lg md:text-xl font-bold">010-5502-7776</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 md:pt-6">
+                        <p class="font-bold mb-4 text-slate-700 text-sm md:text-base">네비게이션 / 지도 앱 연결</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <!-- 카카오맵 검색어 최적화 (현대테라타워 광명) -->
+                            <a href="https://map.kakao.com/link/search/현대테라타워%20광명" target="_blank" class="flex items-center justify-center gap-2 py-3 md:py-4 bg-[#FEE500] text-[#3C1E1E] rounded-xl font-bold hover:shadow-lg transition text-sm">
+                                <i class="fas fa-comment"></i> 카카오맵
+                            </a>
+                            <a href="https://map.naver.com/v5/search/%ED%98%84%EB%8C%80%ED%85%8C%EB%9D%BC%ED%83%80%EC%9B%8C%EA%B4%91%EB%AA%85" target="_blank" class="flex items-center justify-center gap-2 py-3 md:py-4 bg-[#03C75A] text-white rounded-xl font-bold hover:shadow-lg transition text-sm">
+                                <span class="font-bold text-lg">N</span> 네이버지도
+                            </a>
+                            <a href="https://www.google.com/maps/search/?api=1&query=%ED%98%84%EB%8C%80%ED%85%8C%EB%9D%BC%ED%83%80%EC%9B%8C%EA%B4%91%EB%AA%85" target="_blank" class="flex items-center justify-center gap-2 py-3 md:py-4 bg-white border border-slate-300 rounded-xl font-bold hover:bg-slate-50 transition text-sm">
+                                <i class="fab fa-google text-red-500"></i> 구글맵
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="w-full lg:w-1/2 h-[350px] md:h-[450px] bg-white rounded-3xl shadow-xl overflow-hidden border-4 md:border-8 border-white relative group map-box">
+                    <!-- 구글 맵 임베드 -->
+                    <iframe 
+                        src="https://maps.google.com/maps?q=경기도%20광명시%20오리로651번길%208&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                        class="w-full h-full border-0"
+                        allowfullscreen=""
+                        loading="lazy">
+                    </iframe>
+                    <!-- 지도 위 인위적 정보 표시 레이블 (Artificial Label) -->
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-12 pointer-events-none">
+                        <div class="bg-blue-700 text-white px-4 py-2 rounded-lg shadow-xl font-bold text-sm md:text-base border-2 border-white animate-bounce">
+                            정보행정사사무소
+                            <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-blue-700 rotate-45 border-r-2 border-b-2 border-white"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
+                        <button onclick="copyAddress()" class="px-5 py-2 bg-white/95 backdrop-blur-sm text-slate-800 font-bold rounded-full shadow-lg border border-slate-200 text-xs md:text-sm hover:bg-white transition flex items-center gap-2">
+                            <i class="far fa-copy text-blue-600"></i> 주소 복사
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 md:py-20 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-start">
+                <div class="space-y-6 text-center md:text-left">
+                    <div class="flex items-center justify-center md:justify-start gap-3 text-white">
+                        <img src="대한행정사회 로고.png" alt="대한행정사회 로고" class="h-10 w-auto" onerror="this.src='https://via.placeholder.com/50?text=Logo'">
+                        <span class="text-xl md:text-2xl font-bold tracking-tight">정보행정사사무소</span>
+                    </div>
+                    <p class="text-sm md:text-base leading-relaxed max-w-sm mx-auto md:mx-0 font-light text-slate-400">
+                        광명 하안동 현대테라타워에 위치한 전문 행정사 사무소입니다.
+                        피수용자의 권리와 국민의 행정적 이익을 지키기 위해 끝까지 함께하겠습니다.
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 md:gap-12 text-sm">
+                    <div class="space-y-4">
+                        <h4 class="text-white font-bold uppercase tracking-wider text-xs border-b border-slate-700 pb-2">사무소 정보</h4>
+                        <div class="space-y-2">
+                            <p>대표 행정사: <span class="text-white">강기영</span></p>
+                            <p>사업자등록번호: <span class="text-white">210-24-92821</span></p>
+                            <p>계좌안내: <span class="text-white">국민은행 246637-04-020765</span></p>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <h4 class="text-white font-bold uppercase tracking-wider text-xs border-b border-slate-700 pb-2">연락처 및 상담</h4>
+                        <div class="space-y-2">
+                            <p class="text-lg md:text-xl font-bold text-white"><i class="fas fa-phone mr-2 text-gold"></i> 010-5502-7776</p>
+                            <p><i class="fas fa-envelope mr-2"></i> kail5806@naver.com</p>
+                            <p><i class="far fa-clock mr-2"></i> 평일 09:00 ~ 18:00 (사전예약 필수)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-800 mt-12 pt-8 text-center text-[10px] md:text-xs text-slate-500">
+                <p>&copy; 2026 정보행정사사무소. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Call Button (Mobile Only) -->
+    <div class="fixed bottom-6 right-6 md:hidden z-[110]">
+        <a href="tel:010-5502-7776" class="w-14 h-14 bg-blue-600 text-white rounded-full flex items-center justify-center shadow-2xl animate-pulse">
+            <i class="fas fa-phone-alt text-xl"></i>
+        </a>
+    </div>
+
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+            const icon = menuToggle.querySelector('i');
+            if (mobileMenu.classList.contains('open')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                menuToggle.querySelector('i').classList.add('fa-bars');
+                menuToggle.querySelector('i').classList.remove('fa-times');
+            });
+        });
+
+        function copyAddress() {
+            const tempInput = document.createElement('input');
+            tempInput.value = '경기도 광명시 오리로651번길 8, 1621호';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                alert('사무소 주소가 클립보드에 복사되었습니다.');
+            } catch (err) {
+                console.error('복사 실패:', err);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('py-1');
+            } else {
+                nav.classList.remove('py-1');
+            }
+        });
+    </script>
+</body>
+</html>
